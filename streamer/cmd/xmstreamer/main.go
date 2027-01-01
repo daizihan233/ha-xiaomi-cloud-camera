@@ -4,7 +4,7 @@
 //	    Lists the cameras of every Xiaomi account configured in the xiaomi_cloud_camera
 //	    integration and writes a go2rtc configuration with two streams per camera:
 //	    "<did>" (SD) and "<did>_hd" (HD), converted to H.264 + AAC so they play everywhere,
-//	    plus the original H.265 streams "<did>_raw" and "<did>_hd_raw".
+//	    plus "<did>_auto" (Auto), and the original H.265 streams "<did>_raw", "<did>_hd_raw" and "<did>_auto_raw".
 //
 //	xmstreamer stream -entry <entry_id> -did <did> -quality sd
 //	    Connects to the camera through the Xiaomi cloud (CS2 relay or direct) and writes its
@@ -140,7 +140,7 @@ func buildConfig(cams []camera, bin, rtspListen, apiListen, logLevel string, har
 		conv += "#hardware"
 	}
 	for _, c := range cams {
-		for _, q := range []struct{ suffix, quality string }{{"", "sd"}, {"_hd", "hd"}} {
+		for _, q := range []struct{ suffix, quality string }{{"", "sd"}, {"_hd", "hd"}, {"_auto", "auto"}} {
 			name := c.dev.DID + q.suffix
 			src := fmt.Sprintf("exec:%s stream -entry %s -did %s -quality %s#killsignal=15#killtimeout=5",
 				bin, c.entry, c.dev.DID, q.quality)

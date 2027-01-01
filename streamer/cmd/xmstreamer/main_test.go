@@ -16,6 +16,8 @@ func TestBuildConfig(t *testing.T) {
 		`  "1022": "ffmpeg:1022_raw#video=h264#audio=aac"`,
 		`  "1022_hd_raw": "exec:/usr/local/bin/xmstreamer stream -entry E1 -did 1022 -quality hd#killsignal=15#killtimeout=5"`,
 		`  "1022_hd": "ffmpeg:1022_hd_raw#video=h264#audio=aac"`,
+		`  "1022_auto_raw": "exec:/usr/local/bin/xmstreamer stream -entry E1 -did 1022 -quality auto#killsignal=15#killtimeout=5"`,
+		`  "1022_auto": "ffmpeg:1022_auto_raw#video=h264#audio=aac"`,
 	} {
 		if !strings.Contains(y, want) {
 			t.Fatalf("missing %q in\n%s", want, y)
