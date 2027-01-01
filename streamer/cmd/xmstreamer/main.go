@@ -162,6 +162,7 @@ func cmdStream(args []string) error {
 	audio := fs.Bool("audio", true, "include audio")
 	timeout := fs.Duration("timeout", 25*time.Second, "connection timeout")
 	verbose := fs.Bool("v", false, "log CS2 messages")
+	lan := fs.String("lan", "", "connect on the LAN using the camera IP instead of remote P2P")
 	_ = fs.Parse(args)
 	if *did == "" {
 		return errors.New("-did is required")
@@ -190,7 +191,7 @@ func cmdStream(args []string) error {
 	start := time.Now()
 	sess, err := xmcam.Open(ctx, cloud, xmcam.Options{
 		Region: acc.Region, DID: *did, Quality: *quality, Audio: *audio,
-		Timeout: *timeout, Logf: log.Printf,
+		Timeout: *timeout, Logf: log.Printf, LANHost: *lan,
 	})
 	if err != nil {
 		return fmt.Errorf("connect: %w", err)
